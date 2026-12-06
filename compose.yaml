@@ -1,0 +1,15 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    environment:
+      - ACCESS_KEY=${ACCESS_KEY}
+      - SECRET_KEY=${SECRET_KEY}
+      - S3_BUCKET=${S3_BUCKET}
+      - S3_KEY=${S3_KEY}
+    volumes:
+      - model_data:/app/model
+
+volumes:
+  model_data:
