@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MLOps Project specific
+# Игнорируем локальные данные (данные читаются из S3)
+data/
+
+*.pkl
+
+mlruns/
