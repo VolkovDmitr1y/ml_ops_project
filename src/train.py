@@ -14,12 +14,20 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
 
 def main():
-    # 1. Читаем переменные окружения (в Docker они будут передаваться извне)
-    aws_key = os.environ.get('ACCESS_KEY')
-    aws_secret = os.environ.get('SECRET_KEY')
+    # 1. Читаем переменные окружения (строчными буквами, как в .env)
+    aws_key = os.environ.get('access_key')
+    aws_secret = os.environ.get('secret_key')
     bucket = os.environ.get('S3_BUCKET')
     file_key = os.environ.get('S3_KEY')
     
+    if not all([aws_key, aws_secret, bucket, file_key]):
+        print("❌ ОШИБКА: Не все переменные окружения переданы в контейнер!")
+        print(f"access_key: {'Есть' if aws_key else 'НЕТ'}")
+        print(f"secret_key: {'Есть' if aws_secret else 'НЕТ'}")
+        print(f"S3_BUCKET: {'Есть' if bucket else 'НЕТ'}")
+        print(f"S3_KEY: {'Есть' if file_key else 'НЕТ'}")
+        return
+        
     print(f"Загрузка данных из s3://{bucket}/{file_key}...")
     
     # 2. Подключаемся к S3
@@ -44,7 +52,7 @@ def main():
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
-    # 4. Pipeline
+    # 4. Построение Pipeline
     numeric_features = ['latitude', 'longitude', 'accommodates', 'bathrooms', 
                         'bedrooms', 'beds', 'minimum_nights']
     categorical_features = ['neighbourhood_cleansed', 'property_type', 'room_type']
@@ -78,13 +86,12 @@ def main():
     rmse = np.sqrt(mean_squared_error(y_test, y_pred))
     print(f"RMSE на тесте: {rmse:.2f}")
     
-    # 6. Сохранение модели
-    # Важно: сохраняем в папку /app/model (её мы привяжем к volume в Docker Compose)
+    # 6. Сохранение модели в volume
     os.makedirs('/app/model', exist_ok=True)
     with open('/app/model/model.pkl', 'wb') as f:
         pickle.dump(model, f)
         
-    print("Модель сохранена в /app/model/model.pkl")
+    print(" Модель сохранена в /app/model/model.pkl")
 
 if __name__ == "__main__":
     main()
