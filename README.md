@@ -20,3 +20,15 @@ access_key
 secret_key
 S3_BUCKET
 S3_KEY
+
+
+## ДЗ2: MLflow, тесты, CI и Streamlit
+
+### MLflow
+
+Эксперименты по обучению Pipeline с разными гиперпараметрами запускаются в `03_mlflow.py` / `03_mlflow.ipynb`.
+
+Команда запуска:
+
+```bash
+python 03_mlflow.py
